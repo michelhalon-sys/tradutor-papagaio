@@ -124,6 +124,7 @@ const N=[["um","one","sol","sol","sun"],["dois","two","pato","patos","ducks"],["
  const things=rows.map((c,a)=>Array.from({length:c},(_,b)=>`<g transform="translate(${50-c*(z+1)/2+b*(z+1)} ${y0+a*22}) scale(${z/100})">${art}</g>`).join("")).join("");
  return [p,e,`<text x="50" y="47" text-anchor="middle" font-size="58" font-weight="800" fill="#d62f3a">${n}</text>${things}`,`${p} ${ps}!`,`${e} ${es}!`,n]});
 const A=[...W,...N,...C];
+self.speechSynthesis?.getVoices();
 let s={en:true,text:"",out:"",word:-1},sample,tts,dict,busy=false,listening=false,ctl;
 const msg=t=>$("msg").textContent=t;
 function draw(){
@@ -135,12 +136,20 @@ function draw(){
  if($("txt").value!==s.text)$("txt").value=s.text;
 }
 function stop(){ctl?.abort();ctl=null;busy=false;$("go").disabled=false}
+// voz mais fina, de criança: prefere uma voz feminina do aparelho e sobe o tom
+function kid(u){
+ const l=u.lang.slice(0,2),v=speechSynthesis.getVoices().filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(l));
+ const same=v.filter(x=>x.lang.replace("_","-").toLowerCase()===u.lang.toLowerCase()),pool=same.length?same:v;
+ const c=pool.find(x=>/child|kid|criança/i.test(x.name))||pool.find(x=>/maria|francisca|luciana|google|zira|jenny|aria|samantha|female/i.test(x.name));
+ if(c){u.voice=c;u.lang=c.lang}
+ u.pitch=1.6;
+}
 async function speak(rate){
  const text=$("out").textContent.trim();if(!text||busy)return;
  $("bird").classList.add("on");
  try{
   if(tts){const o={rate};if(s.word>=0||!s.text)o.language=s.en?"en":"pt-BR";await tts.speak(text.slice(0,2000),o)}
-  else if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate<1?.45:rate;await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
+  else if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate<1?.45:rate;kid(u);await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
  }catch(e){if(e.code==="not_granted"){tts=null;$("hear").hidden=$("slow").hidden=!self.speechSynthesis}
   if(!/replaced|stopped|cancel/.test(e.code||""))msg("A voz não saiu agora. Tente de novo daqui a pouco.")}
  $("bird").classList.remove("on");
@@ -187,7 +196,7 @@ async function say(list){
  try{
   if(tts)await tts.speak(list.map(([text,language])=>({text,language})),{rate:.8});
   else if(self.speechSynthesis){speechSynthesis.cancel();
-   await Promise.all(list.map(([t,l])=>new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":l;u.rate=.75;u.onend=u.onerror=r;speechSynthesis.speak(u)})))}
+   await Promise.all(list.map(([t,l])=>new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":l;u.rate=.75;kid(u);u.onend=u.onerror=r;speechSynthesis.speak(u)})))}
  }catch(e){if(e.code==="not_granted")tts=null}
  return n===turn;
 }
