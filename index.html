@@ -138,19 +138,26 @@ function draw(){
 }
 function stop(){ctl?.abort();ctl=null;busy=false;$("go").disabled=false}
 // voz mais fina, de criança: prefere uma voz feminina do aparelho e sobe o tom
+const picked={};
 function kid(u){
+ const want=u.lang.toLowerCase();
+ if(picked[want]){u.voice=picked[want];u.lang=u.voice.lang;u.pitch=1.6;return}
  const l=u.lang.slice(0,2),v=speechSynthesis.getVoices().filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(l));
  const same=v.filter(x=>x.lang.replace("_","-").toLowerCase()===u.lang.toLowerCase()),pool=same.length?same:v;
  const c=pool.find(x=>/child|kid|criança/i.test(x.name))||pool.find(x=>/maria|francisca|luciana|google|zira|jenny|aria|samantha|female/i.test(x.name));
- if(c){u.voice=c;u.lang=c.lang}
+ if(c){picked[want]=c;u.voice=c;u.lang=c.lang}
  u.pitch=1.6;
 }
+// as vozes do navegador podem demorar a carregar: espera um pouco para não sair com outra voz
+const lack=()=>["pt","en"].some(l=>!speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith(l)));
+async function voices(){for(let i=0;i<10&&lack();i++)await new Promise(r=>setTimeout(r,100))}
+let waited=false;
 async function speak(rate){
  const text=$("out").textContent.trim();if(!text||busy)return;
  $("bird").classList.add("on");
  try{
   if(tts){const o={rate};if(s.word>=0||!s.text)o.language=s.en?"en":"pt-BR";await tts.speak(text.slice(0,2000),o)}
-  else if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate<1?.45:rate;kid(u);await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
+  else if(self.speechSynthesis){if(!waited&&lack())await voices();waited=true;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate<1?.45:rate;kid(u);await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
  }catch(e){if(e.code==="not_granted"){tts=null;$("hear").hidden=$("slow").hidden=!self.speechSynthesis}
   if(!/replaced|stopped|cancel/.test(e.code||""))msg("A voz não saiu agora. Tente de novo daqui a pouco.")}
  $("bird").classList.remove("on");
@@ -196,7 +203,7 @@ async function say(list){
  const n=++turn;
  try{
   if(tts)await tts.speak(list.map(([text,language])=>({text,language})),{rate:.8});
-  else if(self.speechSynthesis){speechSynthesis.cancel();
+  else if(self.speechSynthesis){if(!waited&&lack())await voices();waited=true;if(n!==turn)return false;speechSynthesis.cancel();
    await Promise.all(list.map(([t,l])=>new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang=l==="en"?"en-US":l;u.rate=.75;kid(u);u.onend=u.onerror=r;speechSynthesis.speak(u)})))}
  }catch(e){if(e.code==="not_granted")tts=null}
  return n===turn;
@@ -204,8 +211,8 @@ async function say(list){
 function hush(){turn++;try{Promise.resolve(tts?.stop()).catch(()=>{})}catch{}self.speechSynthesis?.cancel()}
 const pic=w=>`<svg viewBox="0 0 100 100" aria-hidden="true">${w[2]}</svg>`;
 async function both(){
- const w=A[cur],c=k=>N.slice(0,w[5]).map(x=>x[k]).join(", ")+".";$("pic").classList.add("on");
- if(await say(w[5]?[...(w[5]>1?[[c(0),"pt-BR"]]:[]),[w[3],"pt-BR"],...(w[5]>1?[[c(1),"en"]]:[]),[w[4],"en"]]:[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[3]||`Olha ${the(w)}!`,"pt-BR"],[w[4]||`Look at the ${w[1]}!`,"en"]]))$("pic").classList.remove("on");
+ const w=A[cur];$("pic").classList.add("on");
+ if(await say(w[5]?[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[4],"en"],[w[3],"pt-BR"]]:[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[3]||`Olha ${the(w)}!`,"pt-BR"],[w[4]||`Look at the ${w[1]}!`,"en"]]))$("pic").classList.remove("on");
 }
 let want=0,won=false;
 const ask=()=>[[`Cadê ${the(W[want])}?`,"pt-BR"],[`Where is the ${W[want][1]}?`,"en"]];
