@@ -136,7 +136,7 @@ async function speak(rate){
  $("bird").classList.add("on");
  try{
   if(tts){const o={rate};if(s.word>=0||!s.text)o.language=s.en?"en":"pt-BR";await tts.speak(text.slice(0,2000),o)}
-  else if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate;await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
+  else if(self.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=s.en?"en-US":"pt-BR";u.rate=rate<1?.45:rate;await new Promise((r,j)=>{u.onend=r;u.onerror=e=>/cancel|interrupt/.test(e.error)?r():j(e);speechSynthesis.speak(u)})}
  }catch(e){if(e.code==="not_granted"){tts=null;$("hear").hidden=$("slow").hidden=!self.speechSynthesis}
   if(!/replaced|stopped|cancel/.test(e.code||""))msg("A voz não saiu agora. Tente de novo daqui a pouco.")}
  $("bird").classList.remove("on");
