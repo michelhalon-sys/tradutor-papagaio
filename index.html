@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Tradutor da Arara</title>
-<meta name="claude:search" content="Aplicativo para crianças de 2 anos ouvirem palavras em português e inglês. A criança toca numa figura grande, que enche a tela, e ouve a palavra e uma frase curta nas duas línguas. Tem bichos com seus sons, cores e números de 1 a 10. Na brincadeira Cadê, ela procura a figura pedida entre duas. Embaixo, uma parte para o adulto traduz frases nos dois sentidos. Visual de céu azul e folhas, com uma arara. Toddler picture words and kids translator, English Portuguese.">
+<title>Tradutor Papagaio</title>
+<meta name="claude:search" content="Aplicativo para crianças de 2 anos ouvirem palavras em português e inglês. A criança toca numa figura grande, que enche a tela, e ouve a palavra e uma frase curta nas duas línguas. Tem bichos com seus sons, cores e números de 1 a 10. Na brincadeira Cadê, ela procura a figura pedida entre duas. Embaixo, uma parte para o adulto traduz frases nos dois sentidos. Visual de céu azul e folhas, com um papagaio verde. Toddler picture words and kids translator, English Portuguese.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -35,11 +35,11 @@ textarea::placeholder{color:inherit;opacity:.65}
 @media(max-width:620px){.duo{grid-template-columns:minmax(0,1fr) 104px;gap:0 14px}.first{grid-column:1/3}#bird{grid-row:2}.say::after{right:-18px}#out{font-size:27px}}
 </style>
 <main>
-<div class="in top"><h1>Tradutor da Arara</h1><button id="play">Brincar de Cadê?</button></div>
+<div class="in top"><div class="logo"><svg viewBox="16 22 154 150" aria-hidden="true"><use href="#loro"/></svg><h1>Tradutor Papagaio</h1></div><button id="play">Brincar de Cadê?</button></div>
 <nav class="in" aria-label="Partes do aplicativo"><a href="#bichos">Bichos</a><a href="#figuras">Figuras</a><a href="#cores">Cores</a><a href="#numeros">Números</a><a href="#frases">Frases</a></nav>
 <style>
 .words{background:var(--leaf);color:#fff;border-radius:40px}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:0!important;padding-bottom:12px!important}nav a{color:inherit;font-weight:700;min-height:44px;display:flex;align-items:center}.g+h2{margin-top:32px}#play{background:var(--red);color:#fff;min-height:64px;font-size:24px}.words .in{padding-block:20px}#adult{padding-block:36px 48px}
+.logo{display:flex;align-items:center;gap:12px}.logo svg{width:84px;height:82px;flex:none}.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:0!important;padding-bottom:12px!important}nav a{color:inherit;font-weight:700;min-height:44px;display:flex;align-items:center}.g+h2{margin-top:32px}#play{background:var(--red);color:#fff;min-height:64px;font-size:24px}.words .in{padding-block:20px}#adult{padding-block:36px 48px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .g button{background:var(--card);color:var(--ink);border-radius:24px;padding:14px 8px;line-height:1.2}
 .nums .in{padding-block:28px}.g button{font-size:24px;touch-action:manipulation}.g svg{width:min(100%,150px);height:auto;display:block;margin:0 auto 4px}
@@ -57,14 +57,18 @@ textarea::placeholder{color:inherit;opacity:.65}
   <div class="row"><button id="go">Traduzir</button><button id="mic" hidden>Falar</button><button id="clr">Apagar</button></div></div>
  <div class="box say"><b id="olab">Em inglês</b><div id="out" aria-live="polite">I like dogs</div>
   <div class="row"><button id="hear" hidden>Ouvir</button><button id="slow" hidden>Ouvir devagar</button></div></div>
- <svg id="bird" viewBox="0 0 200 300" role="img" aria-label="Arara vermelha num galho">
-  <path d="M96 205q-14 50 0 92 14-10 18-50l8-44z" fill="#2458b8"/><path d="M112 205q-4 50 14 80 12-30 4-84z" fill="#d62f3a"/>
-  <path d="M60 90q0-62 54-62 50 0 52 60 6 90-40 134-62-24-66-132z" fill="#e23d44"/>
-  <path d="M126 222q46-44 40-134l-10-30q2 100-46 158z" fill="#b3202c"/>
-  <g class="wing"><path d="M108 116q50-6 54 34-4 54-34 82-28-44-20-116z" fill="#ffd23f"/><path d="M110 150q30-10 51 8-6 46-33 74-20-34-18-82z" fill="#2f9e52"/><path d="M114 186q22-8 38 0-8 26-24 46-12-20-14-46z" fill="#2458b8"/></g>
-  <path d="M62 78q4-30 34-32 18 14 12 36-16 22-44 18z" fill="#fff"/><circle cx="88" cy="70" r="9" fill="#12304a"/><circle cx="85" cy="67" r="3" fill="#fff"/>
-  <path d="M66 62q-42 4-40 52 14-20 40-18z" fill="#fff3d6"/><path d="M66 94q-20-2-26 14 16 10 30-2z" fill="#2b2b33"/>
-  <path d="M10 236q90-22 186-6v16q-96-14-186 6z" fill="#7a4a26"/><path d="M96 222v20M112 220v20M126 220v20" stroke="#2b2b33" stroke-width="7" stroke-linecap="round"/>
+ <svg id="bird" viewBox="0 0 200 300" role="img" aria-label="Papagaio verde num galho">
+  <g id="loro">
+  <path d="M84 205l-4 70q12 12 24 2l4-66z" fill="#1f7a3d"/><path d="M104 205l0 74q14 6 24-6l-2-70z" fill="#2f9e52"/><path d="M81 262l-1 13q12 12 24 2v-12zM104 266v13q14 6 24-6l-1-12z" fill="#ffd23f"/>
+  <path d="M52 98q-4-66 54-68 54 0 56 66 4 92-46 128-60-26-64-126z" fill="#3fbf5f"/>
+  <path d="M62 140q6 56 52 82 10-8 18-20-46-16-70-62z" fill="#8fdc74"/>
+  <path d="M58 72q2-38 48-42 34 0 46 30-20 34-48 40-34 2-46-28z" fill="#ffd23f"/>
+  <path d="M62 58q10-26 44-28 14 0 24 6-16 16-68 22z" fill="#2f9fe0"/>
+  <g class="wing"><path d="M108 124q48-10 56 22 0 56-34 82-30-42-22-104z" fill="#2a8f48"/><path d="M110 126q30-8 46 8-20 20-46 14z" fill="#e23d44"/><path d="M114 184q24-8 42 0-8 28-26 44-14-20-16-44z" fill="#2458b8"/><path d="M116 160q20 10 44 0" stroke="#1f7a3d" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <circle cx="92" cy="72" r="16" fill="#fff"/><circle cx="91" cy="73" r="9" fill="#12304a"/><circle cx="88" cy="69" r="3" fill="#fff"/>
+  <path d="M66 66q-38 0-38 34 0 14 10 22 0-22 30-24 8-16-2-32z" fill="#5b5f6b"/><path d="M66 100q-20-2-22 14 14 10 28-4z" fill="#3a3d47"/>
+  </g>
+  <path d="M10 236q90-22 186-6v16q-96-14-186 6z" fill="#7a4a26"/><path d="M92 218v24M108 218v22M122 218v22" stroke="#5b5f6b" stroke-width="7" stroke-linecap="round"/>
  </svg>
 </div>
 <p id="msg" role="status">Isto é um exemplo. Escreva a sua frase!</p>
@@ -158,7 +162,7 @@ async function go(){
  const i=A.findIndex(w=>w[s.en?0:1]===t.toLowerCase());
  if(i>=0){s.word=i;s.out=A[i][s.en?1:0];draw();msg("Pronto!");return}
  if(new TextEncoder().encode(t).length>500){msg("A frase está muito comprida. Tente um pedaço de cada vez.");return}
- busy=true;$("go").disabled=true;s.word=-1;s.out="";draw();msg("A arara está pensando...");
+ busy=true;$("go").disabled=true;s.word=-1;s.out="";draw();msg("O papagaio está pensando...");
  const c=ctl=new AbortController();
  try{
   const r=await mymemory(t,c.signal);
