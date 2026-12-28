@@ -112,7 +112,8 @@ const W=[
 ["porco","pig",'<path d="M20 40L16 12l24 10zM80 40l4-28-24 10z" fill="#f27a9b"/><circle cx="50" cy="52" r="36" fill="#ffa8bf"/><circle cx="36" cy="44" r="4"/><circle cx="64" cy="44" r="4"/><ellipse cx="50" cy="61" rx="17" ry="12" fill="#f27a9b"/><ellipse cx="44" cy="61" rx="3" ry="5" fill="#8a2f4b"/><ellipse cx="56" cy="61" rx="3" ry="5" fill="#8a2f4b"/>',"O porco faz: oinc, oinc!","The pig says: oink, oink!"],
 ["ovelha","sheep",'<g fill="#fff" stroke="#8fa3b5" stroke-width="3"><circle cx="24" cy="36" r="15"/><circle cx="76" cy="36" r="15"/><circle cx="20" cy="60" r="15"/><circle cx="80" cy="60" r="15"/><circle cx="34" cy="80" r="14"/><circle cx="66" cy="80" r="14"/><circle cx="50" cy="22" r="17"/></g><circle cx="50" cy="52" r="33" fill="#fff"/><path d="M34 44q-18-4-20 8 12 8 21 0zM66 44q18-4 20 8-12 8-21 0z" fill="#4a4a55"/><ellipse cx="50" cy="56" rx="18" ry="23" fill="#4a4a55"/><circle cx="43" cy="50" r="5" fill="#fff"/><circle cx="57" cy="50" r="5" fill="#fff"/><circle cx="43" cy="51" r="2.5"/><circle cx="57" cy="51" r="2.5"/>',"A ovelha faz: bé, bé!","The sheep says: baa, baa!"],
 ["galo","rooster",'<path d="M62 66q8-46 32-44 4 34-22 58z" fill="#1c6b38"/><path d="M60 68q2-36 20-40 4 26-10 46z" fill="#2458b8"/><path d="M26 34q-2 54 26 54 28 0 26-28-20 8-30-26z" fill="#c9622a"/><path d="M26 20q-4-14 6-10 2-10 10-2 10-2 6 12z" fill="#d62f3a"/><circle cx="37" cy="30" r="15" fill="#f0a43c"/><path d="M24 28L8 34l16 5z" fill="#ffd23f"/><path d="M24 40q-4 14 5 14 6-4 3-13z" fill="#d62f3a"/><circle cx="34" cy="27" r="3"/><path d="M46 87v9M58 87v9" stroke="#e8a21c" stroke-width="4"/>',"O galo faz: cocoricó!","The rooster says: cock-a-doodle-doo!"],
-["sapo","frog",'<circle cx="30" cy="28" r="15" fill="#3cae5c"/><circle cx="70" cy="28" r="15" fill="#3cae5c"/><ellipse cx="50" cy="58" rx="40" ry="32" fill="#3cae5c"/><circle cx="30" cy="27" r="9" fill="#fff"/><circle cx="70" cy="27" r="9" fill="#fff"/><circle cx="30" cy="28" r="5"/><circle cx="70" cy="28" r="5"/><path d="M24 60q26 24 52 0" stroke="#12304a" stroke-width="4" fill="none" stroke-linecap="round"/>',"O sapo faz: croac, croac!","The frog says: ribbit, ribbit!"]];
+["sapo","frog",'<circle cx="30" cy="28" r="15" fill="#3cae5c"/><circle cx="70" cy="28" r="15" fill="#3cae5c"/><ellipse cx="50" cy="58" rx="40" ry="32" fill="#3cae5c"/><circle cx="30" cy="27" r="9" fill="#fff"/><circle cx="70" cy="27" r="9" fill="#fff"/><circle cx="30" cy="28" r="5"/><circle cx="70" cy="28" r="5"/><path d="M24 60q26 24 52 0" stroke="#12304a" stroke-width="4" fill="none" stroke-linecap="round"/>',"O sapo faz: croac, croac!","The frog says: ribbit, ribbit!"],
+["cavalo","horse",'<path d="M58 14q30 4 34 40 2 26-6 42H58z" fill="#5a3417"/><path d="M50 20l4-16 12 14z" fill="#a8683a"/><path d="M48 18q22-6 30 18 6 24 4 60H44q6-20 0-30-12 8-22 14-12 4-16-8-2-10 8-18 18-14 22-26 4-8 12-10z" fill="#a8683a"/><path d="M6 72q-2-10 8-18l14 18q-4 6-10 8-10 2-12-8z" fill="#e3b98f"/><path d="M54 15q-12 2-14 18 10-2 18-12z" fill="#5a3417"/><circle cx="45" cy="40" r="4.5"/><circle cx="43.5" cy="38.5" r="1.5" fill="#fff"/><circle cx="13" cy="64" r="2.5"/><path d="M13 74q7 1 11-4" stroke="#5a3417" stroke-width="2.5" fill="none" stroke-linecap="round"/>',"O cavalo faz: iihíí!","The horse says: neigh, neigh!"]];
 const art=k=>W.find(w=>w[0]===k)[2];
 const GRAPE='<path d="M50 30V10" stroke="#7a4a26" stroke-width="5"/><path d="M52 18q14-14 28-4-10 14-28 4z" fill="#2f9e52"/><g fill="#8544b8" stroke="#63309a" stroke-width="2">'+[[26,36],[42,36],[58,36],[74,36],[34,51],[50,51],[66,51],[42,66],[58,66],[50,81]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10"/>`).join("")+'</g>';
 const BEAR='<circle cx="24" cy="26" r="14" fill="#7a4a26"/><circle cx="76" cy="26" r="14" fill="#7a4a26"/><circle cx="50" cy="54" r="36" fill="#7a4a26"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#d9a878"/><circle cx="37" cy="46" r="4"/><circle cx="63" cy="46" r="4"/><ellipse cx="50" cy="61" rx="6" ry="4"/>';
@@ -212,7 +213,7 @@ function hush(){turn++;try{Promise.resolve(tts?.stop()).catch(()=>{})}catch{}sel
 const pic=w=>`<svg viewBox="0 0 100 100" aria-hidden="true">${w[2]}</svg>`;
 async function both(){
  const w=A[cur];$("pic").classList.add("on");
- if(await say(w[5]?[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[4],"en"],[w[3],"pt-BR"]]:[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[3]||`Olha ${the(w)}!`,"pt-BR"],[w[4]||`Look at the ${w[1]}!`,"en"]]))$("pic").classList.remove("on");
+ if(await say(w[5]?[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[3],"pt-BR"],[w[4],"en"]]:[[w[0]+".","pt-BR"],[w[1]+".","en"],[w[3]||`Olha ${the(w)}!`,"pt-BR"],[w[4]||`Look at the ${w[1]}!`,"en"]]))$("pic").classList.remove("on");
 }
 let want=0,won=false;
 const ask=()=>[[`Cadê ${the(W[want])}?`,"pt-BR"],[`Where is the ${W[want][1]}?`,"en"]];
@@ -253,4 +254,13 @@ use("dictation").then(d=>{if(!d)return;dict=d;$("mic").hidden=false;
 const hot=self.claude?.hot,start=d=>{if(d&&typeof d.text==="string"){s={...s,...d};msg("")}draw()};
 hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data);
 }
+</script>
+<script>
+// se houver versão mais nova no ar, troca sozinho a cópia guardada no aparelho
+const VERSAO=1798484250;
+async function atualizar(){try{
+ const t=await(await fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"})).text(),n=+(t.match(/VERSAO=(\d+)/)||[])[1];
+ if(n>VERSAO&&sessionStorage.getItem("v")!==String(n)&&!document.querySelector("dialog[open]")&&!document.getElementById("txt").value){sessionStorage.setItem("v",n);location.replace(location.pathname+"?v="+n+location.hash)}
+}catch{}}
+if(location.protocol==="https:"){atualizar();document.addEventListener("visibilitychange",()=>document.hidden||atualizar())}
 </script></body></html>
